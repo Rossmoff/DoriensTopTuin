@@ -18,7 +18,7 @@ export function WalkPanel() {
         <>
           {info.bed && <p className="hint">In: {info.bed.label}</p>}
           <SpotSummary info={info} />
-          <PlantSuggestions spot={info.spot} compact />
+          <PlantSuggestions spot={info.spot} bed={info.bed} compact />
         </>
       )}
     </div>

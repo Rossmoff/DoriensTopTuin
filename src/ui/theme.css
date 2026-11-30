@@ -949,6 +949,30 @@ button.month {
   filter: brightness(0.85);
 }
 
+/* ---------- Recommended combination ---------- */
+.recommended {
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 4px 10px 8px;
+  margin: 10px 0;
+  background: color-mix(in srgb, var(--accent-soft) 35%, var(--surface));
+}
+.recommended h3 {
+  margin: 8px 0 4px;
+  color: var(--accent);
+}
+.rec-summary {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 6px 0;
+}
+.role-note {
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 /* ---------- Plant photos ---------- */
 .thumb {
   display: inline-block;

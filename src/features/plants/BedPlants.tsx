@@ -42,7 +42,7 @@ export function BedPlants({ bed }: { bed: PlantingArea }) {
         </div>
       )}
       <h3>Suggestions</h3>
-      <PlantSuggestions spot={info.spot} ediblesFirst={bed.kind === 'vegetableBed'} />
+      <PlantSuggestions spot={info.spot} bed={bed} ediblesFirst={bed.kind === 'vegetableBed'} />
     </div>
   );
 }

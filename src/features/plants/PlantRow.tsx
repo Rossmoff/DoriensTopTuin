@@ -24,7 +24,7 @@ export function PlantBadges({ plant }: { plant: Plant }) {
   );
 }
 
-export function PlantRow({ plant, suitability }: { plant: Plant; suitability?: Suitability }) {
+export function PlantRow({ plant, suitability, note }: { plant: Plant; suitability?: Suitability; note?: string }) {
   const open = () => usePlantUi.getState().set({ detail: { id: plant.id, suitability } });
   const editMode = useUiStore((s) => s.mode === 'edit');
   const hasGarden = useGardenStore((s) => !!s.garden);
@@ -51,6 +51,7 @@ export function PlantRow({ plant, suitability }: { plant: Plant; suitability?: S
         </button>
       )}
       <div className="plant-meta">
+        {note && <p className="role-note">{note}</p>}
         <PlantBadges plant={plant} />
         {suitability && suitability.reasons.length > 0 && <p className="reasons">{suitability.reasons.slice(0, 2).join(' · ')}</p>}
       </div>

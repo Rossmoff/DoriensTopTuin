@@ -3,6 +3,8 @@ import { matchesFilter, rankPlants, type SpotConditions, type Suitability } from
 import { usePlantStore } from '../../state/plantStore';
 import { PlantFilters } from './PlantFilters';
 import { PlantRow } from './PlantRow';
+import { RecommendedCombo } from './RecommendedCombo';
+import type { PlantingArea } from '../../domain/types';
 
 function Group({ title, items, initial, testId, open }: { title: string; items: Suitability[]; initial: number; testId: string; open: boolean }) {
   const [limit, setLimit] = useState(initial);
@@ -26,7 +28,17 @@ function Group({ title, items, initial, testId, open }: { title: string; items: 
 }
 
 /** Ranked plant list for a spot: Good / Possible / Unsuitable, with reasons and filters. */
-export function PlantSuggestions({ spot, compact = false, ediblesFirst = false }: { spot: SpotConditions; compact?: boolean; ediblesFirst?: boolean }) {
+export function PlantSuggestions({
+  spot,
+  compact = false,
+  ediblesFirst = false,
+  bed = null,
+}: {
+  spot: SpotConditions;
+  compact?: boolean;
+  ediblesFirst?: boolean;
+  bed?: PlantingArea | null;
+}) {
   const plants = usePlantStore((s) => s.plants);
   const filter = usePlantStore((s) => s.filter);
   const ranked = useMemo(() => {
@@ -39,6 +51,7 @@ export function PlantSuggestions({ spot, compact = false, ediblesFirst = false }
   return (
     <div className="plant-suggestions" data-testid="plant-suggestions">
       <PlantFilters />
+      <RecommendedCombo spot={spot} bed={bed} />
       <Group title="Good" items={ranked.good} initial={compact ? 8 : 15} testId="group-good" open />
       <Group title="Possible" items={ranked.possible} initial={compact ? 5 : 10} testId="group-possible" open={!compact} />
       <Group title="Unsuitable" items={ranked.unsuitable} initial={10} testId="group-unsuitable" open={false} />

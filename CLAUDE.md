@@ -136,6 +136,20 @@ branch `claude/busy-hypatia-a07gbr` (BASE_PATH=/<repo>/). Live at https://rossmo
 - Reasons: problems first (worst first, e.g. "prefers pH ≥ 6.5, this spot is ~5.0", "needs moist or
   wet soil, this spot is dry sand"), then positives. Rows show two; the detail dialog shows all.
 
+### Recommended combination
+- `recommendCombination` (`src/domain/plants/combination.ts`), shown by `RecommendedCombo` above
+  the Good group in garden walk and in a bed's Plants tab; it respects the active filters.
+- Candidates: Good plants (plus Possible with score ≥ 0.65 if there are too few) that fit the spot:
+  no trees / max 4 m tall for a point; spread ≤ the bed's shorter side for a bed.
+- Greedy selection maximising: 2·score − 2·(1 − weakest factor) + native 0.6 + pollinators 0.4 +
+  0.1 per positive note; layer roles (ornamental: structure 2, middle 2, ground 1, bulb 1; edible:
+  crop 3, herb 1, companion flower 1) with +2 for an empty role and −1.5 beyond the target; −0.5 per
+  extra plant of the same category; −1.2 for a second plant of the same genus; ornamental +0.3 per
+  newly covered flowering month Mar–Oct and +0.5 for the first evergreen/winter-interest plant;
+  edible +0.8 per good companion pair, bad companions never combined, +0.1 per new harvest month.
+- Vegetable beds default to the vegetable combination. "Another combination" excludes the first two
+  plants of the current one.
+
 ### Plant placement
 - `PlantPlacement` = plant + centre + quantity (+ spread override, note). Circle radius = spread/2
   for one plant; a group of n at spacing d covers its area: r = max(spread/2, d·√(n/π)).

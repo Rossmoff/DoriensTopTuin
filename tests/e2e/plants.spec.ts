@@ -17,11 +17,11 @@ test('tapping a bed shows its sun hours and a ranked plant list with reasons', a
   // Default soil (dry acid sand): heather is a good match, cabbage is unsuitable.
   await page.getByTestId('plant-search').fill('heather');
   await expect(page.getByTestId('group-good').getByTestId('plant-calluna-vulgaris')).toBeVisible();
-  await expect(page.getByTestId('plant-calluna-vulgaris')).toContainText('drought tolerant');
+  await expect(page.getByTestId('group-good').getByTestId('plant-calluna-vulgaris')).toContainText('drought tolerant');
   await page.getByTestId('plant-search').fill('cabbage');
   await expect(page.getByTestId('group-unsuitable').getByTestId('plant-cabbage')).toBeAttached();
   await page.getByTestId('group-unsuitable').locator('summary').click();
-  await expect(page.getByTestId('plant-cabbage')).toContainText('prefers pH ≥ 6.5, this spot is ~5.0');
+  await expect(page.getByTestId('group-unsuitable').getByTestId('plant-cabbage')).toContainText('prefers pH ≥ 6.5, this spot is ~5.0');
 
   // An improved vegetable bed makes cabbage a good match.
   await page.getByTestId('tab-details').click();
